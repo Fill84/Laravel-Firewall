@@ -1,6 +1,6 @@
 {
     "name": "fill84/laravel-firewall",
-    "description": "A comprehensive firewall middleware for Laravel applications that monitors and blocks suspicious activity",
+    "description": "A comprehensive firewall middleware for Laravel applications with modern Tailwind CSS admin interface that monitors and blocks suspicious activity",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -15,7 +15,11 @@
         "security",
         "middleware",
         "protection",
-        "ip-blocking"
+        "ip-blocking",
+        "tailwind-css",
+        "admin-interface",
+        "dashboard",
+        "statistics"
     ],
     "require": {
         "php": "^8.1",
