@@ -38,11 +38,21 @@ class FirewallServiceProvider extends ServiceProvider
             __DIR__ . '/../resources/views' => resource_path('views/vendor/laravel-firewall'),
         ], 'firewall-views');
 
+        // Publish routes (optional)
+        $this->publishes([
+            __DIR__ . '/../routes/web.php' => base_path('routes/firewall-admin.php'),
+        ], 'firewall-routes');
+
         // Load views
         $this->loadViewsFrom(__DIR__ . '/../resources/views', 'firewall');
 
         // Load migrations
         $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+
+        // Load routes if they exist
+        if (file_exists(base_path('routes/firewall-admin.php'))) {
+            $this->loadRoutesFrom(base_path('routes/firewall-admin.php'));
+        }
 
         // Register middleware
         $router = $this->app['router'];

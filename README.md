@@ -121,6 +121,10 @@ Publish the views to customize the admin interface:
 php artisan vendor:publish --tag=firewall-views
 ```
 
+The admin interface is built with **Tailwind CSS** for modern, responsive design. Make sure your Laravel application has Tailwind CSS configured.
+
+**Option 1: Manual Route Registration**
+
 Add routes to your `routes/web.php`:
 
 ```php
@@ -128,12 +132,54 @@ use Fill84\LaravelFirewall\Http\Controllers\FirewallController;
 
 Route::prefix('admin/firewall')->middleware(['auth', 'admin'])->group(function () {
     Route::get('logs', [FirewallController::class, 'logs'])->name('admin.firewall.logs');
+    Route::get('logs/{id}', [FirewallController::class, 'logDetail'])->name('admin.firewall.logs.detail');
     Route::get('blocked', [FirewallController::class, 'blocked'])->name('admin.firewall.blocked');
     Route::get('stats', [FirewallController::class, 'stats'])->name('admin.firewall.stats');
     Route::post('unblock/{ip}', [FirewallController::class, 'unblock'])->name('admin.firewall.unblock');
     Route::post('block', [FirewallController::class, 'block'])->name('admin.firewall.block');
     Route::delete('cleanup', [FirewallController::class, 'cleanupLogs'])->name('admin.firewall.cleanup');
 });
+```
+
+**Option 2: Publish Routes File**
+
+Alternatively, publish the routes file and load it automatically:
+
+```bash
+php artisan vendor:publish --tag=firewall-routes
+```
+
+This creates `routes/firewall-admin.php` which will be automatically loaded by the package.
+
+> **⚠️ Important**: If you get a "Route not defined" error, make sure you have added the routes above to your application's `routes/web.php` file. You can also copy the example routes from `vendor/fill84/laravel-firewall/routes/web.php`.
+
+#### Admin Interface Features:
+
+- **📊 Logs Dashboard** (`/admin/firewall/logs`) - View and filter all firewall events
+- **🚫 Blocked IPs Management** (`/admin/firewall/blocked`) - Manage blocked IP addresses
+- **📈 Statistics Overview** (`/admin/firewall/stats`) - Security metrics and top attackers
+- **🔍 Detailed Log View** (`/admin/firewall/logs/{id}`) - In-depth analysis of individual events
+- **🎨 Modern UI** - Built with Tailwind CSS for responsive, professional design
+
+#### Styling Requirements:
+
+The admin interface requires **Tailwind CSS**. If your Laravel application doesn't have Tailwind CSS installed:
+
+```bash
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+```
+
+Add to your `tailwind.config.js`:
+
+```javascript
+module.exports = {
+  content: [
+    './resources/**/*.blade.php',
+    './vendor/fill84/laravel-firewall/resources/views/**/*.blade.php',
+  ],
+  // ... rest of your config
+}
 ```
 
 ## Configuration Options
@@ -257,10 +303,15 @@ The firewall logs can grow large over time. Consider:
 
 ### Common Issues
 
-1. **Middleware not working**: Ensure it's properly registered in `Kernel.php`
-2. **Database errors**: Run migrations with `php artisan migrate`
-3. **High false positives**: Adjust `suspicious_paths` configuration
-4. **Performance issues**: Clean up old logs and optimize database
+1. **Route [admin.firewall.logs.detail] not defined**
+   - **Solution**: Make sure you have added all the admin routes to your `routes/web.php` file
+   - Copy the routes from the installation section above or from `vendor/fill84/laravel-firewall/routes/web.php`
+
+2. **Middleware not working**: Ensure it's properly registered in `Kernel.php`
+3. **Database errors**: Run migrations with `php artisan migrate`
+4. **High false positives**: Adjust `suspicious_paths` configuration
+5. **Performance issues**: Clean up old logs and optimize database
+6. **Tailwind CSS not working**: Ensure Tailwind is properly installed and configured
 
 ### Debug Mode
 

@@ -201,11 +201,11 @@ class FirewallController extends Controller
         }
 
         // Decode JSON fields
-        $log->headers = json_decode($log->headers, true);
-        $log->query_params = json_decode($log->query_params, true);
-        $log->post_data = json_decode($log->post_data, true);
-        $log->server_data = json_decode($log->server_data, true);
-        $log->geo_data = json_decode($log->geo_data, true);
+        $log->headers = json_decode($log->headers, true) ?? [];
+        $log->query_params = json_decode($log->query_params, true) ?? [];
+        $log->post_data = json_decode($log->post_data, true) ?? [];
+        $log->server_data = json_decode($log->server_data, true) ?? [];
+        $log->geo_data = json_decode($log->geo_data, true) ?? [];
 
         return view('firewall::log-detail', compact('log'));
     }
